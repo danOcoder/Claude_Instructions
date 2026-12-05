@@ -126,7 +126,7 @@ Clone this repo to `~/Claude_Instructions`, then do Setup steps 1 and 2. The rep
     "filesystem": {
       "command": "cmd",
       "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem",
-               "C:\\Users\\<you>\\Projects", "C:\\Users\\<you>\\Obsidian_Vault"]
+               "C:\\Projects", "C:\\Users\\<you>\\Obsidian_Vault"]
     },
     "obsidian": {
       "command": "npx",
@@ -136,7 +136,7 @@ Clone this repo to `~/Claude_Instructions`, then do Setup steps 1 and 2. The rep
 }
 ```
 
-The filesystem server takes one argument per folder Claude may read; list the ones that machine needs. Merge this into the file rather than replacing it: the app keeps its own settings there too.
+The filesystem server takes one argument per folder Claude may read; list the ones that machine needs. Work repos live in `C:\Projects`, not under the user folder: an apostrophe in the user folder's name broke the dev server's font links. Merge this into the file rather than replacing it: the app keeps its own settings there too.
 
 ---
 
