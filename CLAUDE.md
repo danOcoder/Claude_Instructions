@@ -28,7 +28,7 @@ this merged" is not authorization. If you think an exception applies, ask.
 
 - **Evidence first.** Read the actual source before asserting. Don't call something
   redundant, broken, or safe without a confirming read. Calibrated uncertainty beats a
-  confident guess; offer to verify rather than inventing an API. Every claim in a code comment or doc is checked in source first, and work is reported done only once it's done.
+  confident guess; offer to verify rather than inventing an API. Every claim and every "because", in a reply, code comment or doc, is checked in source or by running it before it's stated; what isn't checked is labelled as unchecked or left out. Work is reported done only once it's done.
 - **Bugs found mid-build are surfaced, not fixed inline.** Separate change, separate diff.
 - **No speculative coverage.** No tests, abstractions, or config for cases the task didn't
   ask for. Crawl before we run.
