@@ -32,9 +32,7 @@ The actual gate is `hasClaudeMdExternalIncludesApproved`, stored per project in
 inert with no error and no dialog. Setting it `true` made all nine memory files load
 (1.3k → 11.1k). If the dialog is ever declined, imports stay disabled and it never re-prompts.
 
-Path spellings are tracked as separate project entries — `C:\...\repo`, `C:/.../repo` and
-`C:\...\repo\subdir` each carry their own flag, and a session launched in a subdirectory reads
-that subdirectory's entry.
+The entry is found by its exact key text. On Windows, Claude Code turns every `\` in the folder path into `/` before the lookup, so only a `"C:/Projects/repo"` key is read; a `"C:\\Projects\\repo"` key is ignored with no warning (read in the Claude Code 2.1.335 program, 2026-12-05). Which key a session started in a subfolder reads is not checked.
 
 **The failure mode is silence.** A context system that isn't loading looks identical to one
 that is, until a fresh session needs a fact it doesn't have. `/context` token counts are the

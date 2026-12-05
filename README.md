@@ -78,20 +78,40 @@ printf '\n/CLAUDE.local.md\n' >> .git/info/exclude
 `CLAUDE.local.md` is the documented home for private per-project instructions. It loads
 _alongside_ a team-owned `CLAUDE.md`, so the two never collide.
 
-**4. Approve external includes — once per repo**
+**4. Approve external includes — once per repo, by hand in `~/.claude.json`**
 
-The project stub imports files outside the repo, which Claude Code gates behind an approval.
-Until it's granted, the import stays inert and **nothing warns you**. Check
-`~/.claude.json` under `projects`:
+What to do:
 
-```
-hasClaudeMdExternalIncludesApproved
-```
+1. Back the file up: `Copy-Item ~\.claude.json ~\.claude.json.bak`
+2. Open `~/.claude.json` and find the `"projects"` object.
+3. Find the entry whose key is the repo's top folder **written with forward slashes**, for example `"C:/Projects/eaigle-one"`. If it exists, set `"hasClaudeMdExternalIncludesApproved": true` in it. If it doesn't, add this entry inside `"projects"`, with a comma between it and the entry next to it:
 
-It must be `true` for the repo. Note that path spellings are tracked separately —
-`C:\...\repo`, `C:/.../repo` and `C:\...\repo\subdir` are three distinct entries, and a
-session launched in a subdirectory reads that subdirectory's entry. Back the file up before
-editing it by hand.
+   ```json
+   "C:/Projects/<repo>": {
+     "allowedTools": [],
+     "mcpContextUris": [],
+     "mcpServers": {},
+     "enabledMcpjsonServers": [],
+     "disabledMcpjsonServers": [],
+     "hasTrustDialogAccepted": false,
+     "hasClaudeMdExternalIncludesApproved": true,
+     "hasClaudeMdExternalIncludesWarningShown": false
+   }
+   ```
+
+4. Don't add a `"C:\\Projects\\<repo>"` key. Claude Code never reads it, so one that's already there does nothing.
+5. Start a new chat in the repo and do [Check it worked](#check-it-worked).
+6. Still not loading? Don't try another key spelling. Check the rule in the installed Claude Code (`%APPDATA%\Claude\claude-code\<version>\`), because a newer version can change it.
+
+Why each part matters:
+
+| Part | Why |
+|---|---|
+| The flag | The stub's `@` line points outside the repo, so the import is _external_. Claude Code loads external imports from a project file only when `hasClaudeMdExternalIncludesApproved` is `true` for that project. Without it the import is skipped and **nothing warns you**. |
+| By hand | Claude Code has an approval dialog that sets the flag, but the desktop app didn't show it on 2026-09-09 or 2026-12-05. |
+| Forward slashes | Claude Code looks the entry up by its exact key text, and on Windows it turns every `\` into `/` before the lookup. A `"C:\\Projects\\<repo>"` key never matches. It falls back to defaults (flag `false`), with no warning. Read in the Claude Code 2.1.335 program, 2026-12-05. |
+| The full entry | Every value is Claude Code's own default for a new project, read in the same program, except the flag. |
+| Repo's top folder | Start sessions from the repo's top folder. Which key a session started in a subfolder reads is not checked. |
 
 ### Check it worked
 
@@ -152,7 +172,7 @@ The filesystem server takes one argument per folder Claude may read; list the on
 | Add a fact the team needs                       | `projects/<name>/PROJECT.md` — only if it outlives the ticket                        |
 | Add a fact only true for you                    | `projects/<name>/PERSONAL.md`                                                        |
 | Add a rule about how you work                   | `CLAUDE.md` — only if it's true in every repo                                        |
-| Onboard a repo                                  | Copy `projects/_TEMPLATE/` to `projects/<name>/`, then Setup step 3                                        |
+| Onboard a repo                                  | Copy `projects/_TEMPLATE/` to `projects/<name>/`, then Setup steps 3 and 4, then `/context` |
 | Recover after a fresh clone or `git clean -fdx` | Redo Setup step 3. Branch switches need nothing                                      |
 | Confirm it's loading                            | `/context` → **Memory files**                                                        |
 
