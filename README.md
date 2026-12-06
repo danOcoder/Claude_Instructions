@@ -168,7 +168,8 @@ The filesystem server takes one argument per folder Claude may read; list the on
 | Work with no scope                              | Delete that `@` line. Everything above still loads                                   |
 | Start a scope                                   | `cp projects/_TEMPLATE/scopes/_TEMPLATE.md projects/<name>/scopes/<TICKET>-name.md`, fill what applies, delete the rest |
 | Close a scope                                   | Promote anything durable, then delete the scope doc and its action plans             |
-| Start an action plan                            | `projects/<name>/scopes/<Scope>.action-plan.md`, next to the scope doc               |
+| Start an action plan                            | `projects/<repo>/scopes/<Scope>.<part>.action-plan.md`, in the folder of the repo it changes. A plan that changes more than one repo stays next to the scope doc. The scope doc links to a plan elsewhere with a relative path (`../../<repo>/scopes/…`) |
+| Share a scope between repos                     | The scope doc lives in the folder of its home repo; the other repo's `ACTIVE_SCOPE.md` imports it from there |
 | Add a fact the team needs                       | `projects/<name>/PROJECT.md` — only if it outlives the ticket                        |
 | Add a fact only true for you                    | `projects/<name>/PERSONAL.md`                                                        |
 | Add a rule about how you work                   | `CLAUDE.md` — only if it's true in every repo                                        |
@@ -183,6 +184,7 @@ The filesystem server takes one argument per folder Claude may read; list the on
 | "Never commit"                       | `CLAUDE.md` — true in every repo, forever           |
 | "This app bypasses the shared proxy" | `PROJECT.md` — true next quarter, true for everyone |
 | "Where my planning notes live"       | `PERSONAL.md` — true next quarter, only for you     |
+| "How I run this app on my machine"   | its own file in `projects/<repo>/`, linked (not imported) from `PERSONAL.md` — not scope work |
 | "The enum is spelled X, not Y"       | the scope doc — dead once this scope ships          |
 | "That file is 400 lines"             | nowhere — Claude can read it                        |
 
